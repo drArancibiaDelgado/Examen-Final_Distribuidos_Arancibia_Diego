@@ -1,0 +1,33 @@
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+.pnpm-store/
+
+# Laravel / PHP
+vendor/
+.env
+.env.*
+!.env.example
+
+# Visual Studio
+.vs/
+**/.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vsidx
+
+# Compilaciones
+dist/
+build/
+out/
+
+# Archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

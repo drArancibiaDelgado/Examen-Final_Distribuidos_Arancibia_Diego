@@ -1,0 +1,37 @@
+sql
+CREATE DATABASE IF NOT EXISTS nodo_sucre;
+USE nodo_sucre;
+
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    sucursal VARCHAR(50) NOT NULL,
+    monto DECIMAL(10,2) NOT NULL,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Usuario para conexiones remotas entre PCs
+CREATE USER IF NOT EXISTS 'distribuido'@'%' IDENTIFIED BY '123456';
+GRANT ALL PRIVILEGES ON *.* TO 'distribuido'@'%';
+FLUSH PRIVILEGES;
+Usa el código con precaución.
+
+En el Nodo 2 (ej. IP 192.168.1.11 o localhost si pruebas en 1 PC):
+
+sql
+CREATE DATABASE IF NOT EXISTS nodo_lapaz;
+USE nodo_lapaz;
+
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    sucursal VARCHAR(50) NOT NULL,
+    monto DECIMAL(10,2) NOT NULL,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Usuario para conexiones remotas entre PCs
+CREATE USER IF NOT EXISTS 'distribuido'@'%' IDENTIFIED BY '123456';
+GRANT ALL PRIVILEGES ON *.* TO 'distribuido'@'%';
+FLUSH PRIVILEGES;
+Usa el código con precaución.
